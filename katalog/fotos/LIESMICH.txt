@@ -1,0 +1,7 @@
+Hier kommen die Fotos der Materialien hinein.
+
+- Dateinamen ohne Leerzeichen und Umlaute, z.B. huetchen-gelb.jpg
+- Vorher verkleinern (etwa 1600 Pixel an der langen Seite)
+- Den Dateinamen dann in daten.js eintragen
+
+Mehr dazu in ANLEITUNG.md.

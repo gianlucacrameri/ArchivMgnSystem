@@ -1,0 +1,528 @@
+/* Schrift liegt im Ordner fonts – keine Anfragen an fremde Server. */
+@font-face {
+  font-family: "Poppins";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/poppins-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/poppins-700.woff2") format("woff2");
+}
+
+/* Vereinsfarben wie im Archiv: Marineblau und Gold */
+:root {
+  --bg: #15304a;
+  --surface: #1e3f5e;
+  --border: #335a7d;
+  --text: #f5efe1;
+  --muted: #adc0d4;
+  --primary: #f0a828;
+  --primary-contrast: #15304a;
+  --warning-bg: rgba(226, 87, 76, 0.18);
+  --warning-text: #f3a99c;
+  --neutral-bg: rgba(240, 168, 40, 0.14);
+  --muted-bg: rgba(173, 192, 212, 0.14);
+  --font-heading: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  color: var(--primary);
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(28px, 6vw, 40px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Kopf ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  padding: 12px max(16px, env(safe-area-inset-left));
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar__logo {
+  height: 40px;
+  width: auto;
+}
+
+/* ---------- Seite ---------- */
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px calc(32px + env(safe-area-inset-bottom));
+}
+
+.page__header {
+  margin-bottom: 18px;
+}
+
+.page__header .hint {
+  margin: 6px 0 0;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.empty {
+  text-align: center;
+  padding: 32px 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.toolbar__search,
+.toolbar__select {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.toolbar__search {
+  flex: 1 1 260px;
+}
+
+.toolbar__select {
+  flex: 0 1 220px;
+}
+
+.toolbar__search:focus,
+.toolbar__select:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+/* ---------- Hinweise ---------- */
+.notice {
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.notice p {
+  margin: 6px 0 0;
+}
+
+.notice--error {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.notice--warning {
+  background: var(--neutral-bg);
+  border: 1px solid var(--primary);
+}
+
+.notice--warning summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.notice--warning ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+/* ---------- Kacheln ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.card:hover {
+  border-color: var(--primary);
+}
+
+.card:active {
+  transform: scale(0.98);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.card__image {
+  aspect-ratio: 1 / 1;
+  background: var(--muted-bg);
+}
+
+.card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+}
+
+.card__title {
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.card__meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge--neutral {
+  background: var(--neutral-bg);
+  color: var(--primary);
+}
+
+.badge--warning {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.badge--muted {
+  background: var(--muted-bg);
+  color: var(--muted);
+}
+
+.placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  background: var(--muted-bg);
+}
+
+.placeholder__icon {
+  font-size: 32px;
+  opacity: 0.6;
+}
+
+.footer {
+  margin-top: 32px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---------- Detailfenster ---------- */
+.detail {
+  width: min(560px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  margin: auto;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.detail::backdrop {
+  background: rgba(5, 12, 20, 0.7);
+}
+
+/* Auf dem Handy als Blatt von unten, wie in einer App */
+@media (max-width: 639px) {
+  .detail {
+    width: 100%;
+    max-width: 100%;
+    max-height: 92%;
+    margin: auto 0 0;
+    border-radius: 20px 20px 0 0;
+    padding-bottom: calc(18px + env(safe-area-inset-bottom));
+  }
+}
+
+.detail__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.detail__title {
+  font-size: 22px;
+  font-weight: 700;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.detail__close {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--neutral-bg);
+  color: var(--text);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.detail__description {
+  margin: 12px 0 0;
+  white-space: pre-line;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.facts dt {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.btn {
+  display: block;
+  margin-top: 18px;
+  padding: 14px 20px;
+  border-radius: var(--radius-pill);
+  text-align: center;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn--primary {
+  background: var(--primary);
+  color: var(--primary-contrast);
+}
+
+/* ---------- Foto-Galerie zum Wischen ---------- */
+.gallery {
+  margin-bottom: 16px;
+}
+
+.gallery__stage {
+  position: relative;
+}
+
+.gallery__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  border-radius: var(--radius-md);
+  background: #0f2437;
+}
+
+.gallery__track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery__track:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.gallery__slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  aspect-ratio: 4 / 3;
+  display: flex;
+}
+
+/* Ganzes Foto zeigen statt beschneiden */
+.gallery__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.gallery__empty {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+}
+
+.gallery__label {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(8, 18, 28, 0.72);
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.gallery__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(8, 18, 28, 0.72);
+  color: var(--text);
+  font-size: 26px;
+  line-height: 1;
+  padding: 0 0 4px;
+  cursor: pointer;
+}
+
+.gallery__arrow--prev {
+  left: 8px;
+}
+
+.gallery__arrow--next {
+  right: 8px;
+}
+
+.gallery__arrow:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.gallery__thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  overflow-x: auto;
+}
+
+.gallery__thumb {
+  flex: 0 0 64px;
+  height: 64px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--muted-bg);
+  cursor: pointer;
+  opacity: 0.65;
+}
+
+.gallery__thumb.is-active {
+  border-color: var(--primary);
+  opacity: 1;
+}
+
+.gallery__thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

@@ -2,6 +2,8 @@
 
 Spring-Boot-Backend für das Materialarchiv eines Sportvereins.
 Das zugehörige Frontend (React, mobile-first) liegt in [`frontend/`](frontend/README.md).
+Eine einfache statische Variante ohne Server, die von Hand gepflegt wird, liegt
+in [`katalog/`](katalog/ANLEITUNG.md).
 
 ## Konfiguration
 

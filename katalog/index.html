@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#15304a" />
+    <meta name="description" content="Materialkatalog des Turnvereins Wettingen" />
+    <title>Materialkatalog</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <img class="topbar__logo" src="logo.png" alt="Turnverein Wettingen" />
+    </header>
+
+    <main class="page" id="app">
+      <noscript>
+        <p class="notice notice--error">Bitte JavaScript einschalten, um den Katalog zu sehen.</p>
+      </noscript>
+    </main>
+
+    <dialog class="detail" id="detail" aria-labelledby="detail-title"></dialog>
+
+    <!-- Zuerst die Daten, dann die Darstellung. -->
+    <script src="daten.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

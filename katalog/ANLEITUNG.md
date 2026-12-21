@@ -15,6 +15,7 @@ für sich allein.
 | `fotos/` | Die Fotos der Materialien | **Ja** |
 | `index.html`, `app.js`, `style.css` | Die Seite selbst | Nein |
 | `logo.png`, `fonts/` | Logo und Schrift | Nein |
+| `fotos_verkleinern.py` | Verkleinert alle Fotos auf einmal (siehe unten) | Nein |
 
 ## Anschauen
 
@@ -90,6 +91,42 @@ und keine Fotos mit Personen.
 **Fotos vorher verkleinern.** Ein Handyfoto hat 3–8 MB; die Seite lädt dann
 sehr langsam. Etwa 1600 Pixel an der langen Seite reichen völlig (200–400 KB).
 
+### Alle Fotos auf einmal verkleinern
+
+Das Programm `fotos_verkleinern.py` verkleinert alle Fotos im Ordner `fotos`
+in einem Durchgang:
+
+- dreht Hochformat-Handyfotos richtig,
+- entfernt Standort (GPS) und Kameradaten – wichtig für eine öffentliche Seite,
+- sichert die Originale vorher in `fotos/originale`,
+- lässt bereits kleine Fotos in Ruhe und behält die Dateinamen bei.
+
+Einmalig einrichten: Python 3 installieren (python.org, unter Windows beim
+Installieren „Add python.exe to PATH" ankreuzen), dann in einem Terminal:
+
+```
+pip install Pillow
+```
+
+(Windows: `py -m pip install Pillow`. Für iPhone-Fotos im HEIC-Format
+zusätzlich `pip install pillow-heif`; sie werden dann als `.jpg` gespeichert.)
+
+Danach im Ordner `katalog`:
+
+```
+python fotos_verkleinern.py          # auf 1600 Pixel
+python fotos_verkleinern.py 1200     # andere Grösse
+```
+
+Unter Windows geht auch ein Doppelklick auf `fotos_verkleinern.py`; das
+Programm fragt dann nach der Grösse. Man kann es beliebig oft laufen lassen:
+Es rechnet immer vom gesicherten Original aus.
+
+**Den Ordner `fotos/originale` nicht mit hochladen** – er enthält die grossen
+Originale samt Standortdaten.
+
+Ohne Python geht es auch von Hand:
+
 - iPhone: Foto per Mail an dich selbst schicken und beim Senden „Mittel" wählen
 - Windows: Foto in „Fotos" öffnen → „Grösse ändern"
 - Mac: in „Vorschau" öffnen → Werkzeuge → Grösse anpassen
@@ -117,8 +154,9 @@ ausdrucken und ans Regal kleben – er öffnet direkt die Detailansicht.
 
 ## Online stellen
 
-Hochgeladen wird **der ganze Ordner `katalog`** (mit allen Unterordnern).
-`index.html` muss dabei direkt im obersten Ordner liegen.
+Hochgeladen wird **der ganze Ordner `katalog`** (mit allen Unterordnern),
+**ausser `fotos/originale`**. `index.html` muss dabei direkt im obersten Ordner
+liegen. `fotos_verkleinern.py` und diese Anleitung braucht es online nicht.
 
 - **Netlify Drop** (gratis): app.netlify.com/drop öffnen und den Ordner
   hineinziehen. Fertig ist eine Adresse wie `…netlify.app`. Für Änderungen
